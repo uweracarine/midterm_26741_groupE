@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login — Prison Management System</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"/>
+<link rel="stylesheet" href="/src/main/resources/static/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">🏛️</div>
+      <h1>Prison Management System</h1>
+      <p>Secure Access Portal — Authorized Personnel Only</p>
+    </div>
+
+    <!-- Error alert -->
+    <div th:if="${param.error}" class="alert alert-danger">
+      <i class="fas fa-exclamation-circle"></i>
+      Invalid username or password. Please try again.
+    </div>
+    <!-- Logout success -->
+    <div th:if="${param.logout}" class="alert alert-success">
+      <i class="fas fa-check-circle"></i>
+      You have been logged out successfully.
+    </div>
+
+    <form class="login-form" method="post" th:action="@{/login}">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+      <div class="form-group">
+        <label for="username"><i class="fas fa-user-shield"></i> Username</label>
+        <div class="search-input-wrapper">
+          <i class="fas fa-user search-icon"></i>
+          <input type="text" id="username" name="username" class="form-control"
+                 placeholder="Enter your username" autocomplete="username" required/>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:14px">
+        <label for="password"><i class="fas fa-lock"></i> Password</label>
+        <div class="search-input-wrapper">
+          <i class="fas fa-lock search-icon"></i>
+          <input type="password" id="password" name="password" class="form-control"
+                 placeholder="Enter your password" autocomplete="current-password" required/>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login" style="margin-top:22px">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+    </form>
+
+    <div class="login-hint">
+      <strong>Demo Credentials:</strong><br/>
+      Admin: <code style="color:#90caf9">admin</code> / <code style="color:#90caf9">admin123</code><br/>
+      Officer: <code style="color:#90caf9">officer</code> / <code style="color:#90caf9">officer123</code>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,278 @@
+{
+	"info": {
+		"_postman_id": "prison-management-system-tests",
+		"name": "Prison Management System - Rwanda",
+		"description": "Complete API testing collection for the Prison Management System with Rwanda administrative structure",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication Tests",
+			"item": [
+				{
+					"name": "Valid Admin Login",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic YWRtaW46YWRtaW4xMjM=",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base}}/inmates",
+							"host": ["{{api_base}}"],
+							"path": ["inmates"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Valid Officer Login",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic b2ZmaWNlcjpvZmZpY2VyMTIz=",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base}}/inmates",
+							"host": ["{{api_base}}"],
+							"path": ["inmates"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unauthorized Access",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_base}}/inmates",
+							"host": ["{{api_base}}"],
+							"path": ["inmates"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Inmate Management",
+			"item": [
+				{
+					"name": "Get All Inmates",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic YWRtaW46YWRtaW4xMjM=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base}}/inmates",
+							"host": ["{{api_base}}"],
+							"path": ["inmates"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Inmate By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic YWRtaW46YWRtaW4xMjM=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base}}/inmates/1",
+							"host": ["{{api_base}}"],
+							"path": ["inmates", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Inmates by Province",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic YWRtaW46YWRtaW4xMjM=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base}}/inmates/search/province/Kigali City",
+							"host": ["{{api_base}}"],
+							"path": ["inmates", "search", "province", "Kigali City"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Inmate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic YWRtaW46YWRtaW4xMjM=",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"Test Inmate\",\n    \"inmateNumber\": \"PMS-2024-007\",\n    \"crime\": \"Test Crime\",\n    \"sentenceYears\": 5,\n    \"admissionDate\": \"2024-03-12\",\n    \"releaseDate\": \"2029-03-12\",\n    \"status\": \"ACTIVE\",\n    \"riskLevel\": \"MEDIUM\",\n    \"gender\": \"MALE\",\n    \"dateOfBirth\": \"1990-01-01\",\n    \"homeLocation\": {\n        \"streetAddress\": \"123 Test Street\",\n        \"village\": {\n            \"id\": 1\n        },\n        \"postalCode\": \"00000\"\n    },\n    \"cell\": {\n        \"id\": 1\n    }\n}"
+						},
+						"url": {
+							"raw": "{{api_base}}/inmates",
+							"host": ["{{api_base}}"],
+							"path": ["inmates"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Staff Management",
+			"item": [
+				{
+					"name": "Get All Staff",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic YWRtaW46YWRtaW4xMjM=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base}}/staff",
+							"host": ["{{api_base}}"],
+							"path": ["staff"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Staff by Department",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic YWRtaW46YWRtaW4xMjM=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base}}/staff/search/department/SECURITY",
+							"host": ["{{api_base}}"],
+							"path": ["staff", "search", "department", "SECURITY"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reports and Statistics",
+			"item": [
+				{
+					"name": "Get Prison Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic YWRtaW46YWRtaW4xMjM=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base}}/reports/statistics",
+							"host": ["{{api_base}}"],
+							"path": ["reports", "statistics"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "username",
+				"value": "admin",
+				"type": "string"
+			},
+			{
+				"key": "password",
+				"value": "admin123",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "api_base",
+			"value": "http://localhost:8080/api"
+		}
+	]
+}
